@@ -78,6 +78,7 @@ flowchart TB
 | Pillar | Document | Core idea |
 |--------|----------|-----------|
 | Service Definition | [docs/service-definition-model.md](docs/service-definition-model.md) | How a service is formally defined, owned, and catalogued |
+| **Service Catalog Automation** | [docs/service-catalog-automation.md](docs/service-catalog-automation.md) | **How to build and keep the catalog accurate at scale (golden paths, discovery, GitOps, AI)** |
 | Agreement Design | [docs/sla-ola-design.md](docs/sla-ola-design.md) | SLA vs OLA vs UC, structure, and negotiation principles |
 | Cloud Patterns | [docs/hyperscaler-patterns.md](docs/hyperscaler-patterns.md) | How major public cloud platforms typically structure availability for IaaS / PaaS / CaaS (genericized) |
 | Automation | [docs/automation-and-observability.md](docs/automation-and-observability.md) | State-of-the-art monitoring, AI assistance, and remediation |
