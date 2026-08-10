@@ -2,6 +2,8 @@
 
 Manual tracking of service levels is neither scalable nor trustworthy. The target operating model is continuous, telemetry-driven, and increasingly AI-assisted.
 
+*Field-tested at scale: a multi-tool metrology architecture — Datadog, Prometheus, Grafana and CloudWatch run side by side, not as redundant choices but because per-team operational dashboards and strategic dashboards for leadership need different tools underneath the same numbers — on a platform sustaining 99.99% measured availability across 6M+ database operations/sec, validated by quarterly chaos engineering rather than assumed from the SLO document.*
+
 ## Measurement foundation
 
 - **OpenTelemetry** (or equivalent) as the instrumentation standard for metrics, traces and logs.

@@ -2,6 +2,19 @@
 
 This document summarises the **common structural patterns** observed across the major public cloud platforms for availability commitments on IaaS, PaaS and CaaS services. Exact percentages, credit tables and contractual wording are omitted; they change and are provider-specific.
 
+## Two very different Underpinning Contract realities
+
+Most SLM material assumes you're a consumer of a hyperscaler's published SLA. That's one half of the picture. The other half — where a large part of the experience behind this blueprint actually sits — is being **the provider**: running the Tier-3/4 datacenter, the shared platform, the regulated public-sector infrastructure that a hyperscaler's SLA page never has to address.
+
+Fourteen years as technical authority on SLA/SLO and ITSM scoping for regulated public-sector contracts, including datacenter architecture and resilience topology for a Tier-4 platform sustaining a **99.9% contractual availability commitment for six consecutive years across 50+ client entities** on shared infrastructure, surfaces a different set of lessons than consuming AWS or Azure:
+
+- **"Just add a region" isn't an option.** Sovereignty, data-residency, and procurement rules fix your topology long before architecture gets a vote.
+- **The Underpinning Contract chain rarely has one throat to choke.** Power, connectivity, physical security, and hosting are frequently separate suppliers with separately negotiated commitments — your SLA is only as strong as the weakest one, and making that whole chain legible to a client's audit team is your job, not theirs.
+- **"One shared platform, many differentiated commitments" is an OLA and governance problem before it's a technical one.** Serving dozens of client entities off one platform, each with its own criticality tier, penalty structure, and review cadence, is where most of the real design effort goes.
+- **Compliance isn't a checkbox beside the SLA — it's what makes the SLA credible.** Fourteen consecutive years of 100% audit compliance (ISO 27001, ISO 22301, GDPR, NIST, BSI IT-Grundschutz) across regulated cloud PaaS/CaaS transformations for public-sector agencies is what makes a contractual number defensible under a regulator's questions — the number alone never is.
+
+The patterns below cover the hyperscaler-consumption half — still essential, since most Underpinning Contract chains today include at least one major public cloud platform somewhere in them.
+
 ## Common structural traits
 
 1. **Monthly Uptime Percentage** is the dominant metric.

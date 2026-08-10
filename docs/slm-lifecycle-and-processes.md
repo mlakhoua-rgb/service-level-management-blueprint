@@ -38,3 +38,5 @@ Service Level Management is a continuous loop, not a one-time contract exercise.
 | 5 – Optimising | Continuous feedback into architecture and product decisions; reliability treated as a product feature |
 
 Most organisations engaging a consultant sit between levels 2 and 3. The goal of this blueprint is to accelerate movement toward level 4 while keeping human accountability intact.
+
+*This progression isn't theoretical staging — it's the same path walked repeatedly across 25+ years and 100+ contracts: ad-hoc shared platforms formalised into audited, tiered SLA/OLA portfolios, then instrumented into the continuous, catalog-driven model this blueprint describes. The hardest transition is 2→3 — writing the SLA is easy; building the catalog and measurement discipline that makes it true every day is the actual work.*

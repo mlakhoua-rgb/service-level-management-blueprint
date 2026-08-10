@@ -269,6 +269,8 @@ The catalog becomes the **control plane** for reliability, not just a directory.
 
 ## 6. Tooling decision matrix (2026)
 
+*Transparency on provenance: the metrology and ITSM stack referenced throughout this blueprint (Prometheus, Grafana, Datadog, CloudWatch, the Atlassian ecosystem) reflects tools operated hands-on across 25+ years of SLM delivery. The catalog platforms below are evaluated on current market merits for a team starting a catalog-as-code programme in 2026 — not all personally run in production. Treat this matrix as a landscape view, and the operational guidance elsewhere in this blueprint as lived.*
+
 | Criterion                        | Backstage (OSS)      | Port (SaaS)          | OpsLevel (SaaS)      | Cortex (SaaS)        | Custom Git + Controllers |
 |----------------------------------|----------------------|----------------------|----------------------|----------------------|--------------------------|
 | Time to first value              | Medium–High          | Low                  | Low                  | Low                  | Medium                   |
