@@ -11,6 +11,12 @@ It covers how to define services, design and operationalize **SLAs / OLAs / Unde
 
 ---
 
+## Where this comes from
+
+This isn't a synthesis of the SRE literature and vendor SLA pages — it's the operating model behind 25+ years running SLA/OLA portfolios for regulated, mission-critical platforms: sovereign Tier-3/4 datacenters serving 50+ government and financial-sector entities, cloud PaaS/CaaS transformations for public-sector agencies under BSI IT-Grundschutz, and a consumer platform sustaining 99.99% measured availability across 6M+ database operations/sec. 100+ contracts brought into one coherent SLA/OLA discipline, 17 consecutive years of compliance audits with zero critical findings, MTTR held under 15 minutes at 8M-user scale. The patterns in this blueprint are what survived contact with all of that — not what should theoretically work.
+
+---
+
 ## ⚠️ Intellectual property & sanitization notice
 
 This repository is deliberately sanitized. Product names, exact contractual schedules, proprietary thresholds, and client-specific configurations from major public cloud providers are withheld or replaced with generic equivalents. What is published is the **governance, process, and technical architecture** — not a copy of any provider’s legal documents. See [DISCLAIMER.md](DISCLAIMER.md).

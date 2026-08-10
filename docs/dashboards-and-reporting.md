@@ -2,6 +2,8 @@
 
 Dashboards exist to drive decisions, not to decorate walls.
 
+*Getting the "single source of truth" principle below wrong is expensive — and easy to get wrong. Running per-team operational dashboards and strategic leadership dashboards off different pipelines, rather than the same evaluation engine, is how a quarterly business review and a 3am page end up disagreeing about the same number. That discipline, not the dashboard tooling, is what makes the layered view below actually trustworthy.*
+
 ## Recommended views
 
 ### 1. Executive / Leadership Dashboard

@@ -31,6 +31,15 @@ Example OLA categories between Platform and Application teams:
 - Capacity headroom guarantees
 - Patch / upgrade windows and communication lead time
 
+## What actually breaks a well-designed SLA (field notes)
+
+Every principle above is easy to state and hard to hold under real negotiation and operating pressure. Patterns that recur across a career spent bringing 100+ contracts into a single coherent SLA/OLA discipline:
+
+- **The exclusions clause is where the real negotiation happens, not the headline percentage.** Clients anchor on the number; the harder — and more consequential — conversation is what counts as "down" and who carries the burden of proof.
+- **An SLA signed before its OLAs are agreed is a liability with a signature on it.** External commitments negotiated ahead of the internal teams who have to deliver them routinely produce numbers operations can't actually hit.
+- **Audits are a design input, not a compliance afterthought.** Sustaining zero critical findings across nearly two decades of audits didn't come from writing a better SLA document — it came from designing every SLA so its evidence already existed as a byproduct of normal operations, not as something assembled under audit pressure.
+- **Escalation procedures only prove themselves in the incident where it matters.** Written acknowledgement / mobilisation / communication timelines, tested before the real Sev-1, are what turn "MTTR under 15 minutes" from an aspiration into a repeatable number — at consumer-platform scale (8M+ users, 6M+ database ops/sec) as much as at enterprise scale.
+
 ## Mapping to IaaS / PaaS / CaaS
 
 | Layer | Typical provider commitment style | Customer responsibility that affects the real SLA |

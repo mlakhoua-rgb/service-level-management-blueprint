@@ -38,6 +38,8 @@ A practical model used in many mature organisations:
 - **Tier 2** — Important but degradable; longer recovery windows acceptable.
 - **Tier 3** — Best-effort or internal tooling.
 
+*In practice, differentiated tiering is what makes a single shared platform serve dozens of clients honestly — sustaining one contractual availability number for six consecutive years across 50+ client entities on shared Tier-4 infrastructure only worked because each entity's criticality tier, not the platform's headline number, actually drove its SLO tightness and review cadence.*
+
 ## Service Catalog as Code
 
 Prefer a declarative approach (YAML / JSON / CUE / Terraform) that can be:
