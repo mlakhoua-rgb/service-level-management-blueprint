@@ -160,8 +160,8 @@ Manual spreadsheet tracking of SLAs is obsolete. The target state is:
 
 ## Author
 
-**Mohamed Ben Lakhoua** — Engineering Director & Fractional CTO  
-30+ years leading platform engineering, cloud transformations, and regulated environments across government, financial services, and large-scale consumer platforms. MIT Sloan + CSAIL AI Business Strategy. ITIL v4 Strategic Leader. Focus areas: FinOps, compliance, platform engineering, and AI-augmented operations.
+**Mohamed Ben Lakhoua** — Global Senior Service Level Manager  
+25+ years contracting and governing SLAs on Cloud IaaS/CaaS/PaaS platforms, platform engineering, and regulated environments across government, financial services, and large-scale consumer platforms. MIT Sloan + CSAIL AI Business Strategy. ITIL Service Management certified. Focus areas: FinOps, compliance, platform engineering, and AI-augmented operations.
 
 [metafive.ai](https://www.metafive.ai) · [github.com/mlakhoua-rgb](https://github.com/mlakhoua-rgb)
 
