@@ -35,19 +35,86 @@ This repository is deliberately sanitized. Product names, exact contractual sche
 
 ## The six pillars
 
-See the original architecture diagrams and pillar table in this repository under `docs/`.
-
-| Pillar | Document |
-|--------|----------|
-| Service Definition | [docs/service-definition-model.md](docs/service-definition-model.md) |
-| Service Catalog Automation | [docs/service-catalog-automation.md](docs/service-catalog-automation.md) |
-| Agreement Design | [docs/sla-ola-design.md](docs/sla-ola-design.md) |
-| Cloud Patterns | [docs/hyperscaler-patterns.md](docs/hyperscaler-patterns.md) |
-| Automation | [docs/automation-and-observability.md](docs/automation-and-observability.md) |
-| Dashboards | [docs/dashboards-and-reporting.md](docs/dashboards-and-reporting.md) |
-| Lifecycle | [docs/slm-lifecycle-and-processes.md](docs/slm-lifecycle-and-processes.md) |
+| Pillar | Document | Core idea |
+|--------|----------|-----------|
+| Service Definition | [docs/service-definition-model.md](docs/service-definition-model.md) | How a service is formally defined, owned, and catalogued |
+| **Service Catalog Automation** | [docs/service-catalog-automation.md](docs/service-catalog-automation.md) | **How to build and keep the catalog accurate at scale (golden paths, discovery, GitOps, AI)** |
+| Agreement Design | [docs/sla-ola-design.md](docs/sla-ola-design.md) | SLA vs OLA vs UC, structure, and negotiation principles |
+| Cloud Patterns | [docs/hyperscaler-patterns.md](docs/hyperscaler-patterns.md) | How major public cloud platforms typically structure availability for IaaS / PaaS / CaaS (genericized) |
+| Automation | [docs/automation-and-observability.md](docs/automation-and-observability.md) | State-of-the-art monitoring, AI assistance, and remediation |
+| Dashboards | [docs/dashboards-and-reporting.md](docs/dashboards-and-reporting.md) | Executive and operational views that actually drive decisions |
+| Lifecycle | [docs/slm-lifecycle-and-processes.md](docs/slm-lifecycle-and-processes.md) | End-to-end processes from definition to continuous improvement |
 
 Architecture Decision Records: [adr/](adr/)
+
+---
+
+## Core concepts at a glance
+
+**Service**  
+A discrete capability offered to one or more consumers (internal or external), with a clear owner, defined interfaces, dependencies, and measurable quality attributes.
+
+**SLA (Service Level Agreement)**  
+The external (or business-facing) commitment: what the consumer can expect, how it is measured, and what happens when the commitment is missed (usually service credits or other remedies).
+
+**OLA (Operational Level Agreement)**  
+Internal agreements between teams (e.g., Platform vs Application teams, Network vs Compute) that underpin the ability to meet the external SLA.
+
+**UC (Underpinning Contract)**  
+Contracts with external suppliers (including the major public cloud platforms themselves) that supply the foundational capacity and services.
+
+**SLI / SLO / Error Budget**  
+- **SLI**: quantitative measure of some aspect of service (availability, latency, correctness…)
+- **SLO**: the target value or range for that SLI
+- **Error Budget**: the allowed amount of unreliability; the primary control for balancing reliability work vs feature velocity
+
+---
+
+## How major public cloud platforms typically approach the topic (genericized)
+
+Across the leading public cloud platforms the patterns are remarkably consistent:
+
+- **Availability commitments** are expressed as Monthly Uptime Percentages, usually in the 99.9 % – 99.99 % range for multi-zone / multi-AZ deployments of compute and managed container platforms.
+- **Single-instance** or single-zone deployments frequently carry lower or no financial SLA.
+- The **only standard remedy** is service credits (a percentage of the monthly charge for the affected service). Credits almost never cover consequential business loss.
+- The **customer is responsible** for claiming credits within a defined window and for providing evidence. Architecture choices (multi-zone, multi-region, redundancy) determine whether the higher commitment tiers are even reachable.
+- **Shared responsibility** is explicit: the platform guarantees the underlying infrastructure and managed control planes; the customer remains responsible for application architecture, configuration, and the services they themselves operate on top.
+
+This blueprint treats those provider commitments as **Underpinning Contracts** and shows how to build internal SLOs and OLAs that are stricter (or deliberately looser) than the provider baseline according to business criticality.
+
+---
+
+## State-of-the-art automation stance
+
+Manual spreadsheet tracking of SLAs is obsolete. The target state is:
+
+1. **Service Catalog as Code** — every service is declared with ownership, criticality, dependencies, and intended SLIs/SLOs.
+2. **Observability-native measurement** — SLIs are derived from the same telemetry (metrics, traces, logs) used for day-to-day operations (OpenTelemetry + Prometheus-compatible backends).
+3. **Continuous evaluation** of both provider-facing and internal SLOs with error-budget accounting.
+4. **Predictive signals** — anomaly detection and simple forecasting to surface rising risk of breach before the period ends.
+5. **Automated escalation and limited remediation** — where safe, triggered by policy rather than human ticket queues.
+6. **Single pane of glass** that serves both operators (detailed service health) and executives (compliance, trend, risk).
+
+---
+
+## Operating principles
+
+1. **A service without an owner is not a service.** Accountability is named, not role-based.
+2. **SLOs are internal; SLAs are contractual.** Never copy a provider’s percentage straight into a customer-facing SLA without understanding the measurement window, exclusions, and architecture preconditions.
+3. **Error budgets are the primary reliability currency.** When the budget is exhausted, reliability work takes priority over features.
+4. **Measure what the user experiences**, not what the infrastructure reports.
+5. **OLAs exist to protect the SLA.** Internal hand-offs must be tighter than the external commitment.
+6. **Automation first, tickets second.** Detection, classification, and first-level response should be machine-driven wherever the blast radius is understood.
+7. **Visibility without action is theatre.** Dashboards must drive decisions and reviews, not just status reporting.
+
+---
+
+## What this blueprint is NOT
+
+- ❌ A ready-to-sign legal SLA template
+- ❌ A product or commercial SaaS offering
+- ❌ Vendor-specific implementation guides for any named cloud platform
+- ❌ A replacement for ITIL or ISO process frameworks — it is complementary and cloud-native
 
 ---
 
@@ -59,4 +126,6 @@ Architecture Decision Records: [adr/](adr/)
 
 ---
 
-⭐ If this blueprint helps your organisation or your consulting practice, a star makes it easier for other platform leaders to find it.
+⭐ If this blueprint helps your organisation or your consulting practice, a star makes it easier for other platform leaders to find it. Issues and discussions with your own patterns are welcome.
+
+*Educational and consulting reference. Align every pattern with your regulatory obligations, risk appetite, and contractual reality before adoption.*
